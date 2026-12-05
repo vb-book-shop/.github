@@ -30,13 +30,3 @@ The goal is to demonstrate operational maturity, scalability, and modern develop
 | **Databases** | PostgreSQL (Persistent), Redis (Session & Rate Limiting) |
 | **Resilience** | Resilience4j (Circuit Breaker, Retry, TimeLimiter) |
 | **Build & CI/CD** | Maven, GitHub Actions, Docker, Kubernetes |
-
----
-
-## 📦 Repositories
-
-| Repository | Description | Tech Stack Highlights |
-| :---- | :--- | :--- |
-| [**bs‑edge‑service**](https://github.com/vb-book-shop/bs-edge-service) | 🚪 **API Gateway**: Central entry point handling routing, session management, rate limiting, and resilience patterns. | Spring Cloud Gateway, WebFlux, Resilience4j, Redis |
-| [**bs‑catalog‑service**](https://github.com/vb-book-shop/bs-catalog-service) | 📖 **Catalog Service**: Manages book inventory and metadata. Optimized for straightforward, high-throughput CRUD operations. | Spring Web MVC, Spring Data JDBC, PostgreSQL, Flyway |
-| [**bs‑order‑service**](https://github.com/vb-book-shop/bs-order-service) | 🛒 **Order Service**: Handles order creation and processing. Built reactively for high concurrency and non-blocking I/O. | Spring WebFlux, Spring Data R2DBC, PostgreSQL, Flyway |
