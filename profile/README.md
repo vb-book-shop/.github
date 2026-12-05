@@ -19,24 +19,24 @@ The goal is to demonstrate operational maturity, scalability, and modern develop
 
 ---
 
-## 🏗️ Architecture Overview
+## 🛠️ Core Technology Stack
 
-The system follows a classic, robust microservices architecture with an API Gateway routing to domain-specific backend services:
+| Category | Technologies |
+| :--- | :--- |
+| **Language** | Java 25 |
+| **Framework** | Spring Boot 4.x, Spring Cloud 2026.x |
+| **Web Layer** | Spring Web MVC, Spring WebFlux, Spring Cloud Gateway |
+| **Data Access** | Spring Data JDBC, Spring Data R2DBC, Flyway |
+| **Databases** | PostgreSQL (Persistent), Redis (Session & Rate Limiting) |
+| **Resilience** | Resilience4j (Circuit Breaker, Retry, TimeLimiter) |
+| **Build & CI/CD** | Maven, GitHub Actions, Docker, Kubernetes |
 
-```mermaid
-graph TD
-    Client[Client / Frontend] -->|HTTP/REST| Edge[bs-edge-service<br/>API Gateway]
-    
-    Edge -->|Route: /books/**| Catalog[bs-catalog-service<br/>Catalog Service]
-    Edge -->|Route: /orders/**| Order[bs-order-service<br/>Order Service]
-    
-    Catalog --> DB1[(PostgreSQL<br/>Catalog DB)]
-    Order --> DB2[(PostgreSQL<br/>Order DB)]
-    
-    Edge -.->|Rate Limiting & Sessions| Redis[(Redis)]
-    
-    subgraph Resilience & Observability
-      Edge -.->|Circuit Breaker / Retry| Catalog
-      Edge -.->|Circuit Breaker / Retry| Order
-    end
-```
+---
+
+## 📦 Repositories
+
+| Repository | Description | Tech Stack Highlights |
+| :---- | :--- | :--- |
+| [**bs‑edge‑service**](https://github.com/vb-book-shop/bs-edge-service) | 🚪 **API Gateway**: Central entry point handling routing, session management, rate limiting, and resilience patterns. | Spring Cloud Gateway, WebFlux, Resilience4j, Redis |
+| [**bs‑catalog‑service**](https://github.com/vb-book-shop/bs-catalog-service) | 📖 **Catalog Service**: Manages book inventory and metadata. Optimized for straightforward, high-throughput CRUD operations. | Spring Web MVC, Spring Data JDBC, PostgreSQL, Flyway |
+| [**bs‑order‑service**](https://github.com/vb-book-shop/bs-order-service) | 🛒 **Order Service**: Handles order creation and processing. Built reactively for high concurrency and non-blocking I/O. | Spring WebFlux, Spring Data R2DBC, PostgreSQL, Flyway |
